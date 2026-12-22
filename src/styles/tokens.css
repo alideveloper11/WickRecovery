@@ -1,0 +1,17 @@
+:root {
+  /* WickRecovery Brand Colors (Single Dark Theme) */
+  --color-primary: #e61a24;        /* Red */
+  --color-primary-hover: #c8151e;
+  --color-secondary: #000000;      /* Black */
+  --color-background: #000000;     /* Page dark base */
+  --color-surface: #0a0a0a;        /* Elevated dark surface */
+  --color-foreground: #ffffff;     /* Content text - White */
+  --color-muted: #848389;          /* Muted / subtext - Grey */
+  --color-border: #1f1f22;
+
+  /* Light content section surfaces (used in Figma body sections below hero) */
+  --color-section-light: #ffffff;
+  --color-section-card: #f8f9fa;
+  --color-section-text: #0a0a0a;
+  --color-section-border: #e5e7eb;
+}

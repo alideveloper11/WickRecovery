@@ -1,0 +1,31 @@
+import HeroSection from "@/components/home/HeroSection";
+import ServiceHighlights from "@/components/home/ServiceHighlights";
+import RecoveryServices from "@/components/home/RecoveryServices"
+import HowItWorks from "@/components/home/HowItWorks";
+import RecoveryExcellence from "@/components/home/RecoveryExcellence";
+import CustomerReviews from "@/components/home/CustomerReviews";
+import EmergencyCtaBanner from "@/components/home/EmergencyCtaBanner";
+import CoverageAreas from "@/components/home/CoverageAreas";
+import RecoveryProcess from "@/components/home/RecoveryProcess";
+import RecoveryGallery from "@/components/home/RecoveryGallery";
+import FaqSection from "@/components/shared/FaqSection";
+import ImmediateRecoveryBanner from "@/components/home/ImmediateRecoveryBanner";
+
+export default function Home() {
+  return (
+    <main>
+      <HeroSection />
+      <ServiceHighlights />
+      <RecoveryServices />
+      <HowItWorks />
+      <RecoveryExcellence />
+      <CustomerReviews />
+      <EmergencyCtaBanner />
+      <CoverageAreas />
+      <RecoveryProcess />
+      <RecoveryGallery />
+      <FaqSection/>
+      <ImmediateRecoveryBanner />
+    </main>
+  );
+}
