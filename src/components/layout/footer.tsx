@@ -40,14 +40,14 @@ const DEFAULT_FOOTER_DATA = {
     "Emergency roadside breakdown response, light & heavy commercial vehicle recovery, and specialist technical logistics. 24/7 dedicated operational readiness.",
   quickLinksLeft: [
     { label: "Home", href: "/" },
-    { label: "Area", href: "/areas" },
+    { label: "Areas", href: "/areas" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ] satisfies FooterLinkItem[],
   quickLinksRight: [
-    { label: "Service", href: "/services" },
+    { label: "Services", href: "/services" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Review", href: "/#reviews" },
+    { label: "Reviews", href: "/#reviews" },
     { label: "Blogs", href: "/blogs" },
   ] satisfies FooterLinkItem[],
   timings: [

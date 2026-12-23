@@ -220,3 +220,32 @@
     transform: translate3d(8%, 0, 0);
   }
 }
+
+@keyframes wick-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.wick-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: wick-marquee-rtl var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.wick-marquee-track:hover,
+.wick-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wick-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}

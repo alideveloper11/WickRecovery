@@ -9,11 +9,11 @@ import { useState } from "react";
 const headerData = {
   links: [
     { name: "Home", href: "/" },
-    { name: "Service", href: "/services" },
-    { name: "Area", href: "/area" },
+    { name: "Services", href: "/services" },
+    { name: "Areas", href: "/areas" },
     { name: "Gallery", href: "/gallery" },
     { name: "About Us", href: "/about-us" },
-    { name: "Review", href: "/reviews" },
+    { name: "Reviews", href: "/reviews" },
     { name: "Contact", href: "/contact" },
   ],
   phoneHref: "tel:+440000000000",
