@@ -1,0 +1,183 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CarFront,
+  FileText,
+  Phone,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
+
+export type AboutHeroBadgeIcon = "shield" | "car" | "file";
+
+export interface AboutHeroFeatureItem {
+  id: string;
+  label: string;
+  icon: AboutHeroBadgeIcon;
+}
+
+export interface AboutHeroProps {
+  badgeText?: string;
+  headingStart?: string;
+  headingHighlight?: string;
+  subtitle?: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  features?: AboutHeroFeatureItem[];
+}
+
+const iconMap: Record<AboutHeroBadgeIcon, LucideIcon> = {
+  shield: ShieldCheck,
+  car: CarFront,
+  file: FileText,
+};
+
+const DEFAULT_ABOUT_HERO = {
+  badgeText: "NATIONAL INCIDENT LOGISTICS",
+  headingStart: "About",
+  headingHighlight: "Wick Recovery",
+  subtitle:
+    "Discover our disciplined approach to rapid vehicle extraction, specialized roadside assistance, and mission-critical fleet transport across England, Wales, and national motorway corridors.",
+  imageSrc: "/images/about/about-hero-bg.jpg",
+  imageAlt:
+    "Wick Recovery flatbed truck transporting a dark SUV along a wet UK motorway",
+  primaryLabel: "Call for Recovery",
+  primaryHref: "tel:08009201000",
+  secondaryLabel: "Explore Our Services",
+  secondaryHref: "/services",
+  features: [
+    {
+      id: "fully-insured-transit",
+      label: "Fully Insured Transit (£5M Coverage)",
+      icon: "shield",
+    },
+    {
+      id: "passenger-ev-commercials",
+      label: "Passenger, EV & Light Commercials",
+      icon: "car",
+    },
+    {
+      id: "direct-commercial-billing",
+      label: "Direct Commercial Billing & Invoicing",
+      icon: "file",
+    },
+  ] satisfies AboutHeroFeatureItem[],
+};
+
+export default function AboutHero({
+  badgeText = DEFAULT_ABOUT_HERO.badgeText,
+  headingStart = DEFAULT_ABOUT_HERO.headingStart,
+  headingHighlight = DEFAULT_ABOUT_HERO.headingHighlight,
+  subtitle = DEFAULT_ABOUT_HERO.subtitle,
+  imageSrc = DEFAULT_ABOUT_HERO.imageSrc,
+  imageAlt = DEFAULT_ABOUT_HERO.imageAlt,
+  primaryLabel = DEFAULT_ABOUT_HERO.primaryLabel,
+  primaryHref = DEFAULT_ABOUT_HERO.primaryHref,
+  secondaryLabel = DEFAULT_ABOUT_HERO.secondaryLabel,
+  secondaryHref = DEFAULT_ABOUT_HERO.secondaryHref,
+  features = DEFAULT_ABOUT_HERO.features,
+}: AboutHeroProps) {
+  return (
+    <section
+      aria-labelledby="about-hero-heading"
+      className="relative flex min-h-[540px] w-full items-center overflow-hidden bg-secondary text-foreground lg:min-h-[620px]"
+    >
+      {/* Background Image & Gradient Overlays */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <Image
+          src={imageSrc}
+          alt={imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/35"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/50"
+        />
+      </div>
+
+      {/* Content Container */}
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 py-16 lg:px-10 lg:py-20">
+        <div className="max-w-[820px]">
+          {/* Eyebrow Badge */}
+          <div className="inline-flex items-center gap-2 rounded-[4px] border border-primary/30 bg-primary/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary backdrop-blur-xs sm:text-[11px]">
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 shrink-0 rounded-full bg-primary"
+            />
+            <span>{badgeText}</span>
+          </div>
+
+          {/* Heading */}
+          <h1
+            id="about-hero-heading"
+            className="mt-5 text-[clamp(2.25rem,4.6vw,3.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-white"
+          >
+            {headingStart}{" "}
+            <span className="text-primary">{headingHighlight}</span>
+          </h1>
+
+          {/* Subtitle */}
+          <p className="mt-4 max-w-[600px] text-sm leading-[1.7] text-white/80 sm:text-base lg:text-[17px]">
+            {subtitle}
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <Link
+              href={primaryHref}
+              className="cta-label inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border-2 border-transparent bg-primary px-6 text-white shadow-[0_8px_22px_rgba(230,26,36,0.35)] transition-colors duration-200 hover:border-white hover:bg-primary-hover"
+            >
+              <Phone aria-hidden="true" className="h-4 w-4" />
+              <span>{primaryLabel}</span>
+            </Link>
+
+            <Link
+              href={secondaryHref}
+              className="cta-label inline-flex h-11 items-center justify-center gap-2 rounded-[6px] border border-white/20 bg-white/10 px-6 text-white backdrop-blur-xs transition-colors duration-200 hover:border-primary hover:bg-white/15"
+            >
+              <span>{secondaryLabel}</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </Link>
+          </div>
+
+          {/* Bottom 3-Column Feature Cards */}
+          {features.length > 0 && (
+            <ul className="mt-9 grid max-w-[780px] grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
+              {features.map((feature) => {
+                const Icon = iconMap[feature.icon];
+
+                return (
+                  <li
+                    key={feature.id}
+                    className="flex items-center gap-3 rounded-md border border-white/10 bg-black/55 px-4 py-3 backdrop-blur-xs"
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 text-primary"
+                      strokeWidth={2.2}
+                    />
+                    <span className="text-xs font-medium leading-snug text-white/90 sm:text-[13px]">
+                      {feature.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
