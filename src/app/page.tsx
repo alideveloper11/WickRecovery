@@ -10,6 +10,7 @@ import RecoveryProcess from "@/components/home/RecoveryProcess";
 import RecoveryGallery from "@/components/home/RecoveryGallery";
 import FaqSection from "@/components/shared/FaqSection";
 import ImmediateRecoveryBanner from "@/components/home/ImmediateRecoveryBanner";
+import RecoveryCoverageBanner from "@/components/home/RecoveryCoverageBanner";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
       <HeroSection />
       <ServiceHighlights />
       <RecoveryServices />
+      <RecoveryCoverageBanner/>
       <HowItWorks />
       <RecoveryExcellence />
       <CustomerReviews />
