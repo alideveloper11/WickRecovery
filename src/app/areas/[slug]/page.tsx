@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AreaDetailHero from "@/components/area-detail/AreaDetailHero";
@@ -13,7 +14,6 @@ import ServiceOverviewColumns from "@/components/service-detail/ServiceOverviewC
 import CustomerReviews from "@/components/shared/CustomerReviews";
 import FaqSection from "@/components/shared/FaqSection";
 import AreaOperationsGallery from "@/components/area-detail/AreaOperationsGallery";
-
 
 const allAreas: AreaDetailRecord[] = [greaterLondonArea];
 
@@ -45,7 +45,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function AreaDetailPage({ params }: PageProps) {
+async function AreaDetailContent({ params }: PageProps) {
   const { slug } = await params;
   const area = allAreas.find((item) => item.slug === slug);
 
@@ -55,20 +55,29 @@ export default async function AreaDetailPage({ params }: PageProps) {
 
   return (
     <main>
-        <AreaDetailHero data={area.hero} />
-        <AreaEngineeringSolutions data={area.engineering} />
-        <AreaBoroughDirectory data={area.directory} />
-        <AreaArterialNetwork data={area.network} />
-        <AreaServicesGrid data={area.services} />
-        <ImmediateRecoveryBanner />
-        <AreaRecoveryProtocol data={area.protocol} />
-        <ServiceOverviewColumns data={area.overview} />
-        <AreaOperationsGallery data={area.operationsGallery} />
-        <CustomerReviews />
-        <FaqSection/>
-      
-
-      {/* Next sections for the area detail page can be wired here as you share them */}
+      <AreaDetailHero data={area.hero} />
+      <AreaEngineeringSolutions data={area.engineering} />
+      <AreaBoroughDirectory data={area.directory} />
+      <AreaArterialNetwork data={area.network} />
+      <AreaServicesGrid data={area.services} />
+      <ImmediateRecoveryBanner />
+      <AreaRecoveryProtocol data={area.protocol} />
+      <ServiceOverviewColumns data={area.overview} />
+      <AreaOperationsGallery data={area.operationsGallery} />
+      <CustomerReviews />
+      <FaqSection />
     </main>
+  );
+}
+
+export default function AreaDetailPage({ params }: PageProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen w-full bg-[#070709]" aria-busy="true" />
+      }
+    >
+      <AreaDetailContent params={params} />
+    </Suspense>
   );
 }
