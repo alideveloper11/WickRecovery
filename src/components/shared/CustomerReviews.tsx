@@ -1,6 +1,6 @@
 "use client";
 
-import { BadgeCheck, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import {
   customerReviewsData,
   type CustomerReviewItem,
@@ -16,73 +16,9 @@ interface CustomerReviewsProps {
   speedSeconds?: number;
 }
 
-function ReviewCard({ review }: { review: CustomerReviewItem }) {
-  const starCount = Math.max(0, Math.min(5, Math.round(review.rating)));
-
+function GoogleBadgeMark({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <article className="flex w-[320px] shrink-0 flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-6 shadow-[0_4px_18px_rgba(16,24,40,0.05)] sm:w-[370px] lg:w-[400px]">
-      <div>
-        {/* Header: Initials avatar + reviewer metadata */}
-        <div className="flex items-center gap-3.5">
-          <div
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-sm font-bold tracking-wide text-foreground"
-            style={{ backgroundColor: review.avatarBg }}
-          >
-            {review.initials}
-          </div>
-
-          <div className="min-w-0">
-            <h3 className="truncate text-[15px] font-bold text-[#111827]">
-              {review.name}
-            </h3>
-            <p className="truncate text-xs text-[#667085]">
-              {review.timeAgo} · {review.serviceTag}
-            </p>
-          </div>
-        </div>
-
-        {/* Stars */}
-        <div
-          aria-label={`${starCount} out of 5 stars`}
-          className="mt-4 flex items-center gap-1 text-[#F59E0B]"
-        >
-          {Array.from({ length: 5 }).map((_, idx) => (
-            <Star
-              key={idx}
-              className="h-4 w-4"
-              fill={idx < starCount ? "currentColor" : "none"}
-              strokeWidth={1.8}
-            />
-          ))}
-        </div>
-
-        {/* Quote */}
-        <blockquote className="mt-3.5 text-sm leading-[1.68] text-[#475467]">
-          &ldquo;{review.quote}&rdquo;
-        </blockquote>
-      </div>
-
-      {/* Footer badge */}
-      <div className="mt-5 flex items-center gap-1.5 text-xs font-medium text-[#667085]">
-        <BadgeCheck
-          aria-hidden="true"
-          className="h-4 w-4 shrink-0 text-emerald-600"
-          strokeWidth={2.2}
-        />
-        <span>{review.verifiedLabel ?? "Verified Customer"}</span>
-      </div>
-    </article>
-  );
-}
-
-function GoogleBadgeMark() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="h-6 w-6 shrink-0"
-    >
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={`${className} shrink-0`}>
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.5-1.14 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.54-5.17 3.54-9.77z"
@@ -103,6 +39,63 @@ function GoogleBadgeMark() {
   );
 }
 
+function ReviewCard({ review }: { review: CustomerReviewItem }) {
+  const starCount = Math.max(0, Math.min(5, Math.round(review.rating)));
+  const avatarBg = review.avatarBg || "#1D6FD8";
+
+  return (
+    <article className="flex h-full w-[320px] flex-col justify-between rounded-[22px] border border-slate-200/90 bg-white p-6 shadow-[0_6px_22px_rgba(16,24,40,0.04)] sm:w-[375px] sm:p-7 lg:w-[410px]">
+      <div>
+        {/* Top Row: Circular Initials Avatar + Name + Google G */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <div
+              aria-hidden="true"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold tracking-tight text-white"
+              style={{ backgroundColor: avatarBg }}
+            >
+              {review.initials}
+            </div>
+
+            <h3 className="truncate text-[15.5px] font-bold text-[#111827]">
+              {review.name}
+            </h3>
+          </div>
+
+          <GoogleBadgeMark className="h-6 w-6" />
+        </div>
+
+        {/* 5-Star Rating */}
+        <div
+          aria-label={`${starCount} out of 5 stars`}
+          className="mt-5 flex items-center gap-1 text-[#F4B400]"
+        >
+          {Array.from({ length: 5 }).map((_, idx) => (
+            <Star
+              key={idx}
+              className="h-4 w-4"
+              fill={idx < starCount ? "currentColor" : "none"}
+              strokeWidth={1.8}
+            />
+          ))}
+        </div>
+
+        {/* Review Body */}
+        <p className="mt-3.5 text-[14.5px] leading-[1.68] text-[#475467]">
+          {review.quote}
+        </p>
+      </div>
+
+      {/* Divider + Service Pill pinned to bottom */}
+      <div className="mt-6 border-t border-slate-200/80 pt-4">
+        <span className="inline-flex items-center rounded-full bg-[#F1F3F6] px-3.5 py-1.5 text-xs font-medium text-[#526071]">
+          {review.serviceTag}
+        </span>
+      </div>
+    </article>
+  );
+}
+
 export default function CustomerReviews({
   eyebrow = "FEEDBACK & REPUTATION",
   heading = "What Our Customers Say",
@@ -112,14 +105,16 @@ export default function CustomerReviews({
   reviews = customerReviewsData,
   speedSeconds = 34,
 }: CustomerReviewsProps) {
+  const loopReviews = [...reviews, ...reviews];
+
   return (
     <section
       aria-labelledby="customer-reviews-heading"
-      className="mx-auto w-full bg-[#F8F9FB] px-6 py-10 lg:px-10"
+      className="mx-auto w-full bg-[#F8F9FB] px-4 py-10 sm:px-6 lg:px-10"
     >
       <div className="mx-auto max-w-[1440px]">
-        <div className="rounded-2xl border border-slate-200/80 bg-[#EEF1F6] px-6 py-10 sm:px-8 lg:px-10 lg:py-12">
-          {/* Top header + Google rating summary */}
+        <div className="rounded-2xl border border-slate-200/80 bg-[#EEF1F6] px-5 py-9 sm:px-8 lg:px-10 lg:py-12">
+          {/* Top Header + Google Rating Summary */}
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary sm:text-xs">
@@ -137,12 +132,12 @@ export default function CustomerReviews({
             </div>
 
             <div className="flex w-fit items-center gap-3.5 rounded-xl border border-slate-200/80 bg-white px-4 py-3 shadow-xs">
-              <GoogleBadgeMark />
+              <GoogleBadgeMark className="h-6 w-6" />
               <div>
                 <div className="flex items-center gap-2">
                   <div
                     aria-hidden="true"
-                    className="flex items-center gap-0.5 text-[#F59E0B]"
+                    className="flex items-center gap-0.5 text-[#F4B400]"
                   >
                     {Array.from({ length: 5 }).map((_, idx) => (
                       <Star
@@ -164,24 +159,28 @@ export default function CustomerReviews({
             </div>
           </div>
 
-          {/* Right-to-left infinite auto-scroller — pauses on hover */}
+          {/* Right-to-Left Infinite Auto-Scroller — Equal height via CSS Grid track */}
           <div className="relative mt-8 overflow-hidden">
             <div
-              className="reviews-marquee flex w-max gap-5 py-1"
+              className="reviews-marquee grid w-max grid-flow-col auto-cols-max grid-rows-1 items-stretch gap-5 py-1"
               style={
                 {
                   "--reviews-duration": `${speedSeconds}s`,
                 } as React.CSSProperties
               }
             >
-              {reviews.map((review) => (
-                <ReviewCard key={`first-${review.id}`} review={review} />
-              ))}
-              {reviews.map((review) => (
-                <div key={`second-${review.id}`} aria-hidden="true">
-                  <ReviewCard review={review} />
-                </div>
-              ))}
+              {loopReviews.map((review, index) => {
+                const isDuplicate = index >= reviews.length;
+                return (
+                  <div
+                    key={`${isDuplicate ? "dup" : "orig"}-${review.id}-${index}`}
+                    aria-hidden={isDuplicate || undefined}
+                    className="h-full"
+                  >
+                    <ReviewCard review={review} />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

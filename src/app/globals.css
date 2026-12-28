@@ -249,3 +249,58 @@
     width: 100%;
   }
 }
+@keyframes widgetFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes radarPulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes cardSheen {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  96%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes phoneRing {
+  0%,
+  78%,
+  100% {
+    transform: rotate(0deg);
+  }
+  82% {
+    transform: rotate(-14deg);
+  }
+  86% {
+    transform: rotate(14deg);
+  }
+  90% {
+    transform: rotate(-10deg);
+  }
+  94% {
+    transform: rotate(8deg);
+  }
+}

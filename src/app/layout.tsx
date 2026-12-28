@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import Navbar from "@/components/layout/navbar";
 import Footer from "@/components/layout/footer";
 import { BRAND_NAME } from "@/lib/brand";
+import EmergencyCallWidget from "@/components/shared/EmergencyCallWidget";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -29,6 +30,10 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <EmergencyCallWidget
+          phoneDisplay="01375 531355"
+          phoneHref="tel:01375 531355"
+        />
       </body>
     </html>
   );
