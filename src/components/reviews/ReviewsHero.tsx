@@ -51,7 +51,7 @@ const DEFAULT_REVIEWS_HERO = {
   imageAlt:
     "Wick Recovery operator assisting a motorist during a night-time roadside recovery",
   primaryLabel: "Call for Recovery",
-  primaryHref: "tel:08009201000",
+  primaryHref: "tel:01375 531355",
   secondaryLabel: "Explore Our Services",
   secondaryHref: "/services",
   stats: [

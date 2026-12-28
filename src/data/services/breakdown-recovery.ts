@@ -15,7 +15,7 @@ export const breakdownRecoveryService: ServiceDetailRecord = {
       "Stranded on the hard shoulder, motorway, or home driveway? Wick Recovery provides safe, prompt vehicle transport and breakdown assistance with specialized hydraulic tilt-and-slide recovery trucks.",
     primaryButton: {
       text: "Call for Recovery",
-      href: "tel:08009201000",
+      href: "tel:01375 531355",
     },
     secondaryButton: {
       text: "Explore Our Services",
@@ -83,7 +83,7 @@ export const breakdownRecoveryService: ServiceDetailRecord = {
         description:
           "Contact our 24/7 recovery desk by telephone or WhatsApp. Provide your location coordinates, vehicle make/model, and nature of the breakdown.",
         actionLabel: "Instant Call Intake",
-        actionHref: "tel:08009201000",
+        actionHref: "tel:01375 531355",
         icon: "phone",
       },
       {
@@ -236,7 +236,7 @@ export const breakdownRecoveryService: ServiceDetailRecord = {
         },
       ],
       ctaLabel: "Call for Recovery",
-      ctaHref: "tel:08009201000",
+      ctaHref: "tel:01375 531355",
     },
   },
 

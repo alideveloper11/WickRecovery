@@ -14,7 +14,7 @@ export const greaterLondonArea: AreaDetailRecord = {
       "Emergency breakdown extraction, multi-vehicle urban transit, and specialist logistics across all 32 London boroughs. Rapid response units staged continuously for congested arteries and low-emission zones.",
     primaryButton: {
       text: "Call for Recovery",
-      href: "tel:08009201000",
+      href: "tel:01375 531355",
     },
     secondaryButton: {
       text: "Explore Our Services",
@@ -310,7 +310,7 @@ export const greaterLondonArea: AreaDetailRecord = {
         eyebrow: "STEP 01 — CONTACT & INTAKE",
         title: "Contact Wick Recovery",
         description:
-          "Call our toll-free incident desk (0800 920 1000). Provide your exact London location, vehicle registration number, and description of the roadside issue.",
+          "Call our toll-free incident desk (01375 531355). Provide your exact London location, vehicle registration number, and description of the roadside issue.",
       },
       {
         id: "step-02",

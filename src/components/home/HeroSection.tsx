@@ -56,7 +56,7 @@ export default function HeroSection() {
             {/* CTA Buttons */}
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href="tel:+440000000000"
+                href="tel:01375 531355"
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[6px] bg-primary px-6 text-sm font-semibold text-foreground transition-colors hover:bg-primary-hover"
               >
                 <PhoneCall aria-hidden="true" className="h-4 w-4" />

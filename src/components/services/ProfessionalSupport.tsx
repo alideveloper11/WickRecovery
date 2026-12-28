@@ -50,7 +50,7 @@ export default function ProfessionalSupport({
   primaryLabel = "Contact us",
   primaryHref = "/contact",
   secondaryLabel = "Call for Recovery",
-  secondaryHref = "tel:08009201000",
+  secondaryHref = "tel:01375 531355",
 }: ProfessionalSupportProps) {
   return (
     <section

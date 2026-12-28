@@ -49,7 +49,7 @@ const DEFAULT_GALLERY_HERO = {
   imageAlt:
     "Recovery technician securing a vehicle onto a flatbed truck behind traffic cones on a UK highway",
   primaryLabel: "Call for Recovery",
-  primaryHref: "tel:08009201000",
+  primaryHref: "tel:01375 531355",
   secondaryLabel: "Explore Our Services",
   secondaryHref: "/services",
   stats: [

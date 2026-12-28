@@ -47,7 +47,7 @@ const DEFAULT_ABOUT_HERO = {
   imageAlt:
     "Wick Recovery flatbed truck transporting a dark SUV along a wet UK motorway",
   primaryLabel: "Call for Recovery",
-  primaryHref: "tel:08009201000",
+  primaryHref: "tel:01375 531355",
   secondaryLabel: "Explore Our Services",
   secondaryHref: "/services",
   features: [

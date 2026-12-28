@@ -18,7 +18,7 @@ const DEFAULT_IMMEDIATE_RECOVERY_DATA = {
   subtitle:
     "Contact our operations team right now to arrange rapid breakdown rescue, discuss commercial transport quotes, or deploy an emergency response flatbed.",
   primaryLabel: "Call for Recovery",
-  primaryHref: "tel:08009201000",
+  primaryHref: "tel:01375 531355",
   secondaryLabel: "Request for Quote",
   secondaryHref: "/contact",
   lineDurationSeconds: 8,

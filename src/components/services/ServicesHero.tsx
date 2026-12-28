@@ -26,7 +26,7 @@ const DEFAULT_SERVICES_HERO = {
   imageAlt:
     "Wick Recovery operator assisting a vehicle on a rainy UK motorway at night",
   primaryLabel: "Call for Recovery",
-  primaryHref: "tel:08009201000",
+  primaryHref: "tel:01375 531355",
   secondaryLabel: "Explore Our Services",
   secondaryHref: "#services-list",
   highlights: [

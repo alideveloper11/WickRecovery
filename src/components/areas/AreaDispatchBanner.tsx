@@ -24,7 +24,7 @@ export default function AreaDispatchBanner({
   imageSrc = "/images/areas/area-dispatch-bg.jpg",
   imageAlt = "Recovery operator beside a flatbed truck on a motorway during evening traffic",
   primaryLabel = "Call for Recovery",
-  primaryHref = "tel:08009201000",
+  primaryHref = "tel:01375 531355",
   secondaryLabel = "Request a Quote",
   secondaryHref = "/contact",
 }: AreaDispatchBannerProps) {

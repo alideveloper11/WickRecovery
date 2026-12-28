@@ -17,4 +17,4 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
-export const CONTACT_PHONE = "+44 0000 000000";
+export const CONTACT_PHONE = "01375 531355";

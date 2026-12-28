@@ -23,7 +23,7 @@ const DEFAULT_CTA_BANNER = {
   imageAlt:
     "Wick Recovery flatbed truck assisting a motorist on the motorway at dusk",
   primaryLabel: "Call for Recovery",
-  primaryHref: "tel:+441217654321",
+  primaryHref: "tel:01375 531355",
   secondaryLabel: "Get the Quote Now",
   secondaryHref: "/contact",
 };

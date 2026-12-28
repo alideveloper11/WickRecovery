@@ -155,10 +155,10 @@ export default function ContactDispatchSection({
                     Our 24/7 dispatch desk is reviewing your details and will
                     contact you shortly. For immediate roadside danger, call{" "}
                     <a
-                      href="tel:08009201000"
+                      href="tel:01375 531355"
                       className="font-bold text-primary underline"
                     >
-                      0800 920 1000
+                      01375 531355
                     </a>
                     .
                   </p>
