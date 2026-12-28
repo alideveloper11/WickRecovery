@@ -21,7 +21,7 @@ export default function AreaDispatchBanner({
   headingHighlight = "Vehicle Recovery",
   headingEnd = "in Your Area?",
   subtitle = "Speak directly to our incident controllers. We will assess your vehicle location and deploy the nearest tilt-bed recovery unit to your position immediately.",
-  imageSrc = "/images/areas/area-dispatch-bg.jpg",
+  imageSrc = "/images/home/hero-bg.jpg",
   imageAlt = "Recovery operator beside a flatbed truck on a motorway during evening traffic",
   primaryLabel = "Call for Recovery",
   primaryHref = "tel:01375 531355",
