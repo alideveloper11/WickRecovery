@@ -44,6 +44,13 @@ export const greaterLondonArea: AreaDetailRecord = {
         icon: "truck",
       },
     ],
+    showcaseImage: {
+      src: "/images/area-detail/greater-london-engineering.jpg",
+      alt: "Technician securing a vehicle onto a flatbed recovery truck on a UK motorway",
+    },
+    showcaseTitle: "Greater London & M25 Patrol Coverage",
+    showcaseSubtitle:
+      "ULEZ & DVS compliant tilt-tray units staged across all 32 boroughs.",
   },
   engineering: {
     eyebrow: "STRATEGIC URBAN CLEARANCE & LOGISTICS",

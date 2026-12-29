@@ -18,6 +18,12 @@ export interface ServiceHeroData {
   secondaryButton: ServiceHeroAction;
   image: ServiceHeroImage;
   highlights: string[];
+  showcaseImage?: {
+    src: string;
+    alt: string;
+  };
+  showcaseTitle?: string;
+  showcaseSubtitle?: string;
 }
 
 export type ServiceSpecIconName = "zap" | "shield-check" | "map-pin";
