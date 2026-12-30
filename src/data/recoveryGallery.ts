@@ -19,14 +19,14 @@ export const recoveryGalleryData: RecoveryGalleryItem[] = [
     id: "wheel-securing-procedure",
     title: "Wheel Securing Procedure",
     subtitle: "Certified damage-free tie-downs.",
-    image: "/images/gallery/wheel-securing-procedure.jpg",
+    image: "/images/services/breakdown-recovery.jpg",
     imageAlt: "Technician securing a blue hatchback wheel next to a recovery truck",
   },
   {
     id: "en-route-vehicle-transit",
     title: "En-Route Vehicle Transit",
     subtitle: "Long-distance and local transit.",
-    image: "/images/gallery/en-route-vehicle-transit.jpg",
+    image: "/images/services/road-recovery.jpg",
     imageAlt: "Recovery lorry transporting a grey SUV in motorway traffic",
   },
   {
