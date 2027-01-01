@@ -8,6 +8,7 @@ import RegionalServicesCapability from "@/components/areas/RegionalServicesCapab
 import AreaDispatchBanner from "@/components/areas/AreaDispatchBanner";
 import CustomerReviews from "@/components/shared/CustomerReviews";
 import FaqSection from "@/components/shared/FaqSection";
+import AreasLocationSection from "@/components/areas/AreasLocationSection";
 export const metadata: Metadata = {
   title: `Areas We Cover | ${BRAND_NAME}`,
   description:
@@ -24,6 +25,7 @@ export default function AreasPage() {
         </div>
         <RegionalCoverageMatrix />
         <RegionalServicesCapability />
+        <AreasLocationSection />
         <AreaDispatchBanner />
         <CustomerReviews />
         <FaqSection/>

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import AreaDetailHero from "@/components/area-detail/AreaDetailHero";
 import AreaEngineeringSolutions from "@/components/area-detail/AreaEngineeringSolutions";
 import type { AreaDetailRecord } from "@/data/areaDetailData";
-import { greaterLondonArea } from "@/data/areas/greater-london";
+import { graysArea } from "@/data/areas/grays";
 import AreaBoroughDirectory from "@/components/area-detail/AreaBoroughDirectory";
 import AreaArterialNetwork from "@/components/area-detail/AreaArterialNetwork";
 import AreaServicesGrid from "@/components/area-detail/AreaServicesGrid";
@@ -14,8 +14,9 @@ import ServiceOverviewColumns from "@/components/service-detail/ServiceOverviewC
 import CustomerReviews from "@/components/shared/CustomerReviews";
 import FaqSection from "@/components/shared/FaqSection";
 import AreaOperationsGallery from "@/components/area-detail/AreaOperationsGallery";
+import AreasLocationSection from "@/components/area-detail/AreasLocationSection";
 
-const allAreas: AreaDetailRecord[] = [greaterLondonArea];
+const allAreas: AreaDetailRecord[] = [graysArea];
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -64,8 +65,28 @@ async function AreaDetailContent({ params }: PageProps) {
       <AreaRecoveryProtocol data={area.protocol} />
       <ServiceOverviewColumns data={area.overview} />
       <AreaOperationsGallery data={area.operationsGallery} />
-      <CustomerReviews />
-      <FaqSection />
+      <AreasLocationSection
+        areaSlug={area.slug}
+        areaName={area.name}
+        locationMap={area.locationMap}
+      />
+      <CustomerReviews
+        eyebrow={area.reviews?.eyebrow}
+        heading={area.reviews?.heading}
+        subtitle={area.reviews?.subtitle}
+        ratingValue={area.reviews?.ratingValue}
+        ratingCaption={area.reviews?.ratingCaption}
+        speedSeconds={area.reviews?.speedSeconds}
+        reviews={area.reviews?.items}
+      />
+      <FaqSection
+        eyebrow={area.faqs?.eyebrow}
+        heading={area.faqs?.heading}
+        subtitle={area.faqs?.subtitle}
+        defaultOpenId={area.faqs?.defaultOpenId}
+        allowMultiple={area.faqs?.allowMultiple}
+        items={area.faqs?.items}
+      />
     </main>
   );
 }

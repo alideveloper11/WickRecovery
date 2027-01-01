@@ -1,4 +1,5 @@
-export type AreaHeroMetricIcon = "shield" | "clock" | "truck";
+import type { FaqItem } from "@/data/faqs";
+import type { CustomerReviewItem } from "@/data/customerReviews";export type AreaHeroMetricIcon = "shield" | "clock" | "truck";
 
 export interface AreaHeroAction {
   text: string;
@@ -68,7 +69,11 @@ export type AreaSectorTabKey =
   | "north"
   | "south"
   | "west"
-  | "east";
+  | "east"
+  | "grays-central"
+  | "west-thurrock"
+  | "east-thurrock"
+  | "corridors";
 
 export interface AreaBoroughSectorItem {
   id: string;
@@ -119,7 +124,6 @@ export interface AreaArterialNetworkData {
   nodes?: AreaNetworkNode[];
 }
 
-
 export type AreaServiceCardIconName =
   | "truck"
   | "triangle-alert"
@@ -163,6 +167,7 @@ export interface AreaRecoveryProtocolData {
   stepIntervalMs?: number;
   steps: AreaProtocolStep[];
 }
+
 export interface ServiceOverviewColumn {
   id: string;
   headingLine1: string;
@@ -191,6 +196,41 @@ export interface AreaOperationsGalleryData {
   items: AreaOperationSlide[];
 }
 
+export interface AreaLocationMapData {
+  eyebrow?: string;
+  heading?: string; // e.g. "Grays Map and Other Areas"
+  mapEyebrow?: string;
+  mapTitle?: string;
+  mapSubtitle?: string;
+  mapQuery?: string; // e.g. "Grays, UK"
+  openMapsUrl?: string;
+  otherEyebrow?: string;
+  otherTitle?: string;
+  otherSubtitle?: string;
+  viewAllLabel?: string;
+  viewAllHref?: string;
+}
+
+
+
+export interface AreaFaqsData {
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+  defaultOpenId?: string | null;
+  allowMultiple?: boolean;
+  items: FaqItem[];
+}
+
+export interface AreaReviewsData {
+  eyebrow?: string;
+  heading?: string;
+  subtitle?: string;
+  ratingValue?: string;
+  ratingCaption?: string;
+  speedSeconds?: number;
+  items: CustomerReviewItem[];
+}
 export interface AreaDetailRecord {
   slug: string;
   name: string;
@@ -204,4 +244,7 @@ export interface AreaDetailRecord {
   protocol: AreaRecoveryProtocolData;
   overview: ServiceOverviewColumnsData;
   operationsGallery: AreaOperationsGalleryData;
+  locationMap?: AreaLocationMapData;
+  faqs?: AreaFaqsData;
+  reviews?: AreaReviewsData;
 }

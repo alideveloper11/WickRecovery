@@ -10,6 +10,7 @@ import {
   Gauge,
   Route,
   LifeBuoy,
+  MapPin,
   Menu,
   PhoneCall,
   ShieldAlert,
@@ -25,6 +26,13 @@ interface ServiceNavItem {
   href: string;
   icon: LucideIcon;
 }
+
+interface AreaNavItem {
+  name: string;
+  href: string;
+}
+
+type DropdownKey = "services" | "areas";
 
 const serviceDropdownItems: ServiceNavItem[] = [
   {
@@ -74,11 +82,57 @@ const serviceDropdownItems: ServiceNavItem[] = [
   },
 ];
 
+const areaDropdownItems: AreaNavItem[] = [
+  { name: "Recovery In Grays", href: "/areas/grays" },
+  { name: "Recovery In Rainham", href: "/areas/rainham" },
+  { name: "Recovery In Barking", href: "/areas/barking" },
+  { name: "Recovery In Degenham", href: "/areas/degenham" },
+  { name: "Recovery In Ilford", href: "/areas/ilford" },
+  { name: "Recovery In Romford", href: "/areas/romford" },
+  { name: "Recovery In Canary Wharf", href: "/areas/canary-wharf" },
+  { name: "Recovery In Mile End", href: "/areas/mile-end" },
+  { name: "Recovery In White Chapel", href: "/areas/white-chapel" },
+  { name: "Recovery In Hedley Avenue", href: "/areas/east-london" },
+  { name: "Recovery In Dartford", href: "/areas/dartford" },
+  { name: "Recovery In Erith", href: "/areas/erith" },
+  { name: "Recovery In Bexleyheath", href: "/areas/bexleyheath" },
+  { name: "Recovery In Gravesend", href: "/areas/gravesend" },
+  { name: "Recovery In Tilbury", href: "/areas/tilbury" },
+  {
+    name: "Recovery In Stanford-le-Hope",
+    href: "/areas/stanford-le-hope",
+  },
+  {
+    name: "Recovery In Canvey Island",
+    href: "/areas/canvey-island",
+  },
+  {
+    name: "Recovery In South Benfleet",
+    href: "/areas/south-benfleet",
+  },
+  { name: "Recovery In Basildon", href: "/areas/basildon" },
+  { name: "Recovery In Upminster", href: "/areas/upminster" },
+  {
+    name: "Recovery In Chadwell Heath",
+    href: "/areas/chadwell-heath",
+  },
+  { name: "Recovery In Chigwell", href: "/areas/chigwell" },
+  { name: "Recovery In Woodford", href: "/areas/woodford" },
+  { name: "Recovery In Chingford", href: "/areas/chingford" },
+  { name: "Recovery In Walthamstow", href: "/areas/walthamstow" },
+  { name: "Recovery In Tottenham", href: "/areas/tottenham" },
+  { name: "Recovery In Stratford", href: "/areas/stratford" },
+  { name: "Recovery In Hackney", href: "/areas/hackney" },
+  { name: "Recovery In Charlton", href: "/areas/charlton" },
+  { name: "Recovery In Greenwich", href: "/areas/greenwich" },
+  { name: "Recovery In Essex", href: "/areas/recovery-in-essex" },
+];
+
 const headerData = {
   links: [
     { name: "Home", href: "/" },
-    { name: "Services", href: "/services", hasDropdown: true },
-    { name: "Areas", href: "/areas" },
+    { name: "Services", href: "/services", dropdown: "services" as DropdownKey },
+    { name: "Areas", href: "/areas", dropdown: "areas" as DropdownKey },
     { name: "Gallery", href: "/gallery" },
     { name: "About Us", href: "/about-us" },
     { name: "Reviews", href: "/reviews" },
@@ -91,8 +145,11 @@ const headerData = {
 export default function Navbar() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isServicesOpen, setIsServicesOpen] = useState(false);
-  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<DropdownKey | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<Record<DropdownKey, boolean>>({
+    services: false,
+    areas: false,
+  });
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isLinkActive = (href: string) => {
@@ -100,32 +157,32 @@ export default function Navbar() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
-  const openServicesDropdown = () => {
+  const openDropdown = (key: DropdownKey) => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
     }
-    setIsServicesOpen(true);
+    setActiveDropdown(key);
   };
 
-  const scheduleCloseServicesDropdown = () => {
+  const scheduleCloseDropdown = () => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
     }
     closeTimeoutRef.current = setTimeout(() => {
-      setIsServicesOpen(false);
+      setActiveDropdown(null);
     }, 150);
   };
 
   useEffect(() => {
-    setIsServicesOpen(false);
+    setActiveDropdown(null);
     setIsMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIsServicesOpen(false);
+        setActiveDropdown(null);
         setIsMenuOpen(false);
       }
     };
@@ -151,7 +208,7 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop Navigation with Active Red Underline & Services Vertical Popup */}
+        {/* Desktop Navigation with Active Red Underline & Hover Popups */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-7 lg:flex xl:gap-8"
@@ -159,23 +216,26 @@ export default function Navbar() {
           {headerData.links.map((l) => {
             const isActive = isLinkActive(l.href);
 
-            if (l.hasDropdown) {
+            if (l.dropdown) {
+              const dropdownKey = l.dropdown;
+              const isOpen = activeDropdown === dropdownKey;
+
               return (
                 <div
                   key={l.href}
                   className="relative"
-                  onMouseEnter={openServicesDropdown}
-                  onMouseLeave={scheduleCloseServicesDropdown}
-                  onFocus={openServicesDropdown}
-                  onBlur={scheduleCloseServicesDropdown}
+                  onMouseEnter={() => openDropdown(dropdownKey)}
+                  onMouseLeave={scheduleCloseDropdown}
+                  onFocus={() => openDropdown(dropdownKey)}
+                  onBlur={scheduleCloseDropdown}
                 >
                   <Link
                     href={l.href}
-                    aria-expanded={isServicesOpen}
+                    aria-expanded={isOpen}
                     aria-haspopup="true"
-                    onClick={() => setIsServicesOpen(false)}
+                    onClick={() => setActiveDropdown(null)}
                     className={`relative inline-flex items-center gap-1.5 py-2 text-[16px] font-medium transition-colors ${
-                      isActive || isServicesOpen
+                      isActive || isOpen
                         ? "text-foreground"
                         : "text-muted hover:text-foreground"
                     }`}
@@ -185,7 +245,7 @@ export default function Navbar() {
                       size={16}
                       aria-hidden="true"
                       className={`transition-transform duration-200 ${
-                        isServicesOpen ? "rotate-180 text-primary" : ""
+                        isOpen ? "rotate-180 text-primary" : ""
                       }`}
                     />
                     <span
@@ -196,61 +256,114 @@ export default function Navbar() {
                     />
                   </Link>
 
-                  {/* Single-Column Fixed-Height Vertical Scroll Popup */}
-                  <div
-                    role="menu"
-                    aria-label="Recovery services"
-                    className={`absolute top-full left-1/2 z-50 mt-2.5 w-[260px] -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200/90 bg-white text-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-150 ${
-                      isServicesOpen
-                        ? "pointer-events-auto visible translate-y-0 opacity-100"
-                        : "pointer-events-none invisible -translate-y-1.5 opacity-0"
-                    }`}
-                  >
-                    <div className="h-[300px] overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:thin]">
-                      <div className="flex flex-col gap-0.5">
-                        {serviceDropdownItems.map((item) => {
-                          const Icon = item.icon;
-                          const isItemActive = pathname === item.href;
+                  {dropdownKey === "services" ? (
+                    <div
+                      role="menu"
+                      aria-label="Recovery services"
+                      className={`absolute top-full left-1/2 z-50 mt-2.5 w-[260px] -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200/90 bg-white text-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-150 ${
+                        isOpen
+                          ? "pointer-events-auto visible translate-y-0 opacity-100"
+                          : "pointer-events-none invisible -translate-y-1.5 opacity-0"
+                      }`}
+                    >
+                      <div className="h-[300px] overflow-y-auto overscroll-contain p-1.5 [scrollbar-width:thin]">
+                        <div className="flex flex-col gap-0.5">
+                          {serviceDropdownItems.map((item) => {
+                            const Icon = item.icon;
+                            const isItemActive = pathname === item.href;
 
-                          return (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              role="menuitem"
-                              onClick={() => setIsServicesOpen(false)}
-                              className={`group flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors ${
-                                isItemActive
-                                  ? "bg-primary/10 text-primary"
-                                  : "text-[#1F2937] hover:bg-[#F3F4F6] hover:text-primary"
-                              }`}
-                            >
-                              <span
-                                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                role="menuitem"
+                                onClick={() => setActiveDropdown(null)}
+                                className={`group flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13px] font-medium transition-colors ${
                                   isItemActive
-                                    ? "border-primary/30 bg-primary/10 text-primary"
-                                    : "border-slate-200 bg-[#F8FAFC] text-[#475569] group-hover:border-primary/30 group-hover:text-primary"
+                                    ? "bg-primary/10 text-primary"
+                                    : "text-[#1F2937] hover:bg-[#F3F4F6] hover:text-primary"
                                 }`}
                               >
-                                <Icon size={14} aria-hidden="true" />
-                              </span>
-                              <span className="truncate">{item.name}</span>
-                            </Link>
-                          );
-                        })}
+                                <span
+                                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                                    isItemActive
+                                      ? "border-primary/30 bg-primary/10 text-primary"
+                                      : "border-slate-200 bg-[#F8FAFC] text-[#475569] group-hover:border-primary/30 group-hover:text-primary"
+                                  }`}
+                                >
+                                  <Icon size={14} aria-hidden="true" />
+                                </span>
+                                <span className="truncate">{item.name}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-slate-200/80 bg-[#F8FAFC] px-3 py-1.5 text-[11px]">
+                        <span className="text-[#64748B]">Our Services</span>
+                        <Link
+                          href="/services"
+                          onClick={() => setActiveDropdown(null)}
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          View All Services →
+                        </Link>
                       </div>
                     </div>
+                  ) : (
+                    <div
+                      role="menu"
+                      aria-label="Recovery areas"
+                      className={`absolute top-full left-1/2 z-50 mt-2.5 w-[264px] -translate-x-1/2 overflow-hidden rounded-xl border border-slate-200/90 bg-white text-[#111827] shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-all duration-150 ${
+                        isOpen
+                          ? "pointer-events-auto visible translate-y-0 opacity-100"
+                          : "pointer-events-none invisible -translate-y-1.5 opacity-0"
+                      }`}
+                    >
+                      <div className="max-h-[340px] overflow-y-auto overscroll-contain py-1.5 [scrollbar-width:thin]">
+                        <div className="flex flex-col">
+                          {areaDropdownItems.map((item) => {
+                            const isItemActive = pathname === item.href;
 
-                    <div className="flex items-center justify-between border-t border-slate-200/80 bg-[#F8FAFC] px-3 py-1.5 text-[11px]">
-                      <span className="text-[#64748B]">Our Services</span>
-                      <Link
-                        href="/services"
-                        onClick={() => setIsServicesOpen(false)}
-                        className="font-semibold text-primary hover:underline"
-                      >
-                        View All Services →
-                      </Link>
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                role="menuitem"
+                                onClick={() => setActiveDropdown(null)}
+                                className={`flex items-center gap-2 border-b border-slate-100 px-3.5 py-2 text-[13px] font-medium transition-colors last:border-0 ${
+                                  isItemActive
+                                    ? "bg-primary/10 text-primary"
+                                    : "text-[#4B5563] hover:bg-[#F3F4F6] hover:text-primary"
+                                }`}
+                              >
+                                <MapPin
+                                  size={13}
+                                  aria-hidden="true"
+                                  className={`shrink-0 ${
+                                    isItemActive ? "text-primary" : "text-slate-400"
+                                  }`}
+                                />
+                                <span className="truncate">{item.name}</span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-between border-t border-slate-200/80 bg-[#F8FAFC] px-3 py-1.5 text-[11px]">
+                        <span className="text-[#64748B]">Coverage Areas</span>
+                        <Link
+                          href="/areas"
+                          onClick={() => setActiveDropdown(null)}
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          View All Areas →
+                        </Link>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               );
             }
@@ -316,7 +429,10 @@ export default function Navbar() {
             {headerData.links.map((l) => {
               const isActive = isLinkActive(l.href);
 
-              if (l.hasDropdown) {
+              if (l.dropdown) {
+                const dropdownKey = l.dropdown;
+                const isExpanded = mobileExpanded[dropdownKey];
+
                 return (
                   <div
                     key={l.href}
@@ -336,42 +452,61 @@ export default function Navbar() {
                       </Link>
                       <button
                         type="button"
-                        aria-label="Toggle services submenu"
-                        aria-expanded={isMobileServicesOpen}
+                        aria-label={`Toggle ${l.name.toLowerCase()} submenu`}
+                        aria-expanded={isExpanded}
                         onClick={() =>
-                          setIsMobileServicesOpen((prev) => !prev)
+                          setMobileExpanded((prev) => ({
+                            ...prev,
+                            [dropdownKey]: !prev[dropdownKey],
+                          }))
                         }
                         className="rounded-md p-1.5 text-muted hover:bg-surface hover:text-foreground"
                       >
                         <ChevronDown
                           size={18}
                           className={`transition-transform duration-200 ${
-                            isMobileServicesOpen ? "rotate-180" : ""
+                            isExpanded ? "rotate-180" : ""
                           }`}
                         />
                       </button>
                     </div>
 
-                    {isMobileServicesOpen && (
+                    {isExpanded && (
                       <div className="mb-2 ml-3 flex max-h-[260px] flex-col gap-1 overflow-y-auto border-l border-border pl-3">
-                        {serviceDropdownItems.map((item) => {
-                          const Icon = item.icon;
-                          return (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              onClick={() => setIsMenuOpen(false)}
-                              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground"
-                            >
-                              <Icon
-                                size={15}
-                                aria-hidden="true"
-                                className="text-primary"
-                              />
-                              <span>{item.name}</span>
-                            </Link>
-                          );
-                        })}
+                        {dropdownKey === "services"
+                          ? serviceDropdownItems.map((item) => {
+                              const Icon = item.icon;
+                              return (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={() => setIsMenuOpen(false)}
+                                  className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground"
+                                >
+                                  <Icon
+                                    size={15}
+                                    aria-hidden="true"
+                                    className="text-primary"
+                                  />
+                                  <span>{item.name}</span>
+                                </Link>
+                              );
+                            })
+                          : areaDropdownItems.map((item) => (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setIsMenuOpen(false)}
+                                className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted transition-colors hover:bg-surface hover:text-foreground"
+                              >
+                                <MapPin
+                                  size={14}
+                                  aria-hidden="true"
+                                  className="text-primary"
+                                />
+                                <span>{item.name}</span>
+                              </Link>
+                            ))}
                       </div>
                     )}
                   </div>
