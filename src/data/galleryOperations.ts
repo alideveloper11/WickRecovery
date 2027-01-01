@@ -63,7 +63,7 @@ export const galleryOperationsData: GalleryOperationsData = {
         "Zero chassis contact and no mechanical tension placed on delicate active dampers or alloy rims.",
       category: "Tow Truck Service",
       variant: "tall",
-      imageSrc: "/images/gallery/m25-clearance.jpg",
+      imageSrc: "/images/gallery/lasso-anchoring.jpg",
       imageAlt:
         "Close-up of soft-tie wheel lasso straps securing a vehicle during motorway recovery",
       badges: ["ROADSIDE ASSISTANCE"],
@@ -88,7 +88,7 @@ export const galleryOperationsData: GalleryOperationsData = {
         "Congestion zone navigation with specialized low-profile recovery chassis.",
       category: "Recovery Fleet",
       variant: "standard",
-      imageSrc: "/images/gallery/intercity-transport.jpg",
+      imageSrc: "/images/gallery/wheel-securing-procedure.jpg",
       imageAlt:
         "Wick Recovery flatbed unit staged along Greater London corridor",
       badges: ["GREATER LONDON"],

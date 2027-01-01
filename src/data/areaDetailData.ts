@@ -26,6 +26,12 @@ export interface AreaHeroData {
   secondaryButton: AreaHeroAction;
   image: AreaHeroImage;
   metrics: AreaHeroMetric[];
+  showcaseImage?: {
+    src: string;
+    alt: string;
+  };
+  showcaseTitle?: string;
+  showcaseSubtitle?: string;
 }
 
 export type AreaCapabilityIconName =

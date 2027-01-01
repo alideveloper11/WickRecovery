@@ -17,6 +17,12 @@ export const breakdownRecoveryService: ServiceDetailRecord = {
       text: "Call for Recovery",
       href: "tel:01375 531355",
     },
+    showcaseImage: {
+      src: "/images/service-detail/breakdown-recovery-spec.jpg",
+      alt: "Range Rover Velar safely loaded onto a Wick Recovery ultra-low approach flatbed truck",
+    },
+    showcaseTitle: "Hydraulic Tilt-and-Slide Recovery",
+    showcaseSubtitle:"Ultra-shallow loading angles and soft wheel straps for damage-free transit.",
     secondaryButton: {
       text: "Explore Our Services",
       href: "/#services",
@@ -30,6 +36,7 @@ export const breakdownRecoveryService: ServiceDetailRecord = {
       "Fully Insured Transport",
       "All Passenger Vehicles & 4x4s",
     ],
+    
   },
   specification: {
     eyebrow: "SERVICE SPECIFICATION",
@@ -316,4 +323,5 @@ export const breakdownRecoveryService: ServiceDetailRecord = {
       },
     ],
   },
+  
 };
